@@ -1,6 +1,6 @@
 # 縁日ピンボール (EnnichiPinball)
 
-**Androidアプリ練習用
+Androidアプリ練習用
 
 # 遊び方
 
