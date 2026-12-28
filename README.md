@@ -1,4 +1,4 @@
-# 縁日ピンボール (EnnichiPinball)
+# ピンボール 
 
 Androidアプリ練習用
 
