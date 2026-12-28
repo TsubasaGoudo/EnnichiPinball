@@ -1,10 +1,8 @@
 # 縁日ピンボール (EnnichiPinball)
 
-**このリポジトリは練習用です。** 開発と Git の練習を目的に公開しています。動作は保証しません。
+**Androidアプリ練習用
 
-縁日をテーマにした、スロット付きのピンボールゲームです。ゲーム本体は HTML、CSS、JavaScript で書き、Android アプリ (`net10.0-android`) の WebView で表示します。
-
-## 遊び方
+# 遊び方
 
 PC では `EnnichiPinball/Assets/index.html` をブラウザーで開きます。
 
