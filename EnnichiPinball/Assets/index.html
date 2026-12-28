@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>縁日ピンボール</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main id="stage">
+  <div id="board">
+    <canvas id="bg"></canvas>
+    <canvas id="fg" aria-label="ピンボールの盤面"></canvas>
+    <button id="pauseBtn" data-do="pause" aria-label="一時停止" hidden><i></i><i></i></button>
+
+    <section id="title" class="screen">
+      <h1 aria-label="縁日ピンボール"><span class="noren" aria-hidden="true"><b>縁</b><b>日</b></span><span class="name" aria-hidden="true">ピンボール</span></h1>
+      <button class="main" data-do="start" data-focus>はじめる</button>
+      <button class="sub" data-do="help">遊び方</button>
+      <p class="best">最高 <span id="bestTitle">0</span></p>
+      <div class="row"><button class="toggle" data-do="sound"></button><button class="toggle" data-do="vibrate"></button></div>
+    </section>
+
+    <section id="help" class="screen" hidden>
+      <div class="paper">
+        <h2>スロットを回すには</h2>
+        <ul class="how">
+          <li>中央の穴に球を入れる</li>
+          <li>左の「大・当・り」に全部当てる</li>
+          <li>上の「夏・祭・り」を全部通す</li>
+        </ul>
+        <h2>3つ揃うと</h2>
+        <ul id="pay"></ul>
+        <h2>操作</h2>
+        <dl>
+          <dt>スマホ</dt><dd>左右のタップでフリッパー。発射は右側を下に引いて離す</dd>
+          <dt>PC</dt><dd>← → でフリッパー。スペース長押しで発射。P で一時停止</dd>
+        </dl>
+        <button class="main" data-do="back" data-focus>戻る</button>
+      </div>
+    </section>
+
+    <section id="pause" class="screen" hidden>
+      <h2 class="big">一時停止</h2>
+      <button class="main" data-do="resume" data-focus>続ける</button>
+      <button class="sub" data-do="help">遊び方</button>
+      <button class="sub" data-do="title">やめてタイトルへ</button>
+      <div class="row"><button class="toggle" data-do="sound"></button><button class="toggle" data-do="vibrate"></button></div>
+    </section>
+
+    <section id="over" class="screen" hidden>
+      <h2 class="big">おしまい</h2>
+      <p class="score" id="overScore">0</p>
+      <p class="best" id="overBest"></p>
+      <button class="main" data-do="start" data-focus>もう一度</button>
+      <button class="sub" data-do="title">タイトルへ</button>
+    </section>
+  </div>
+</main>
+<script src="js/config.js"></script>
+<script src="js/physics.js"></script>
+<script src="js/table.js"></script>
+<script src="js/slot.js"></script>
+<script src="js/rules.js"></script>
+<script src="js/art.js"></script>
+<script src="js/render.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

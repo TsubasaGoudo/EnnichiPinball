@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>縁日ピンボール 手順書</title>
+<style>
+body{font:16px/1.8 "Yu Gothic UI","Meiryo","Noto Sans CJK JP",sans-serif;color:#1c2030;background:#fff;max-width:46em;margin:0 auto;padding:2.5em 1.5em 5em}
+h1{font-size:1.7em;line-height:1.4;margin:0 0 .3em}h2{font-size:1.3em;margin:2.4em 0 .6em;padding-bottom:.2em;border-bottom:3px solid #c62f20}h3{font-size:1.05em;margin:1.6em 0 .3em}
+ol,ul{padding-left:1.5em}li{margin:.35em 0}code{background:#eef0f7;padding:.1em .4em;border-radius:3px;font:.93em Consolas,"BIZ UDGothic",monospace;overflow-wrap:anywhere}
+table{border-collapse:collapse;width:100%;margin:.8em 0}th,td{border:1px solid #c4c9da;padding:.45em .7em;text-align:left;vertical-align:top}th{background:#eef0f7}
+.red{border:2px solid #d01818;color:#b01010;padding:.7em 1em;margin:1em 0}.red b{display:block}
+</style></head><body>
+<h1>縁日ピンボール 手順書</h1>
+<p>対象：Visual Studio 2026（Windows）、Galaxy A53 5G</p>
+
+<h2>1. Visual Studio に Android 開発機能を入れる</h2>
+<p>必要なのは「拡張機能」ではなく「ワークロード」です。Visual Studio Installer から入れます。</p>
+<ol>
+<li>Visual Studio を閉じ、スタートメニューで <code>installer</code> と検索して「Visual Studio Installer」を開く</li>
+<li>Visual Studio 2026 に［更新］が出ていれば、先に更新する</li>
+<li>Visual Studio 2026 の［変更］を押す</li>
+<li>「.NET Multi-Platform App UI の開発」にチェックを入れ、右下の［変更］を押す</li>
+</ol>
+<p>Android SDK と Java（OpenJDK）も、このワークロードから入ります。</p>
+
+<h2>2. 展開してビルドする</h2>
+<ol>
+<li>ZIP を右クリック →［プロパティ］を開き、「許可する」があればチェックして［OK］</li>
+<li>もう一度右クリック →［すべて展開］を選び、展開先を <code>C:\dev</code> に書き換えて展開する。日本語を含む場所や長いパスは、ビルドエラー（APT2265）の原因になるので避ける</li>
+<li><code>C:\dev\EnnichiPinball\EnnichiPinball.sln</code> をダブルクリックして開く</li>
+<li>「エラー一覧」に Android SDK のライセンス未同意が出たら、その行をダブルクリックして同意する。不足分が自動で入る</li>
+<li>［ビルド］→［ソリューションのビルド］（<code>Ctrl+Shift+B</code>）</li>
+<li>「出力」に「成功」または「正常終了 1、失敗 0」と出れば完了</li>
+</ol>
+<div class="red"><b>要確認：ビルドは未検証です</b>
+制作環境から NuGet に接続できず、アプリ（apk）の生成までは試せていません。C# コードは、公式の API 一覧と照合した型定義でコンパイルが通ることを確認済みです。エラーが出たら「エラー一覧」の内容を送ってください。</div>
+
+<h2>3. PC で動作確認する</h2>
+<p><code>EnnichiPinball\EnnichiPinball\Assets\index.html</code> をダブルクリックすると、ブラウザー（Edge か Chrome）で遊べます。スマホに入るものと同じゲームです。</p>
+<table><tr><th>操作</th><th>PC</th><th>スマホ</th></tr>
+<tr><td>左フリッパー</td><td><code>←</code> または <code>Z</code></td><td>画面の左半分をタップ</td></tr>
+<tr><td>右フリッパー</td><td><code>→</code> または <code>/</code></td><td>画面の右半分をタップ</td></tr>
+<tr><td>発射</td><td>スペースキーを長押しして離す</td><td>右半分を下に引いて離す</td></tr>
+<tr><td>一時停止</td><td><code>P</code></td><td>右上のボタン</td></tr></table>
+
+<h2>4. スマホに入れる</h2>
+<h3>スマホ側の準備（初回だけ）</h3>
+<ol>
+<li>［設定］→［端末情報］→［ソフトウェア情報］で「ビルド番号」を7回タップする</li>
+<li>［設定］の一番下に出る［開発者向けオプション］で「USBデバッグ」をオンにする</li>
+<li>「USBデバッグ」がグレーで押せないときは、［設定］→［セキュリティおよびプライバシー］→［自動ブロッカー］を一時的にオフにする</li>
+<li>データ通信対応の USB ケーブルで PC につなぎ、「USBデバッグを許可しますか？」で［許可］を押す</li>
+</ol>
+<div class="red"><b>要確認：設定画面の表記</b>項目名は One UI の版によって少し違う場合があります。見つからなければ、設定内の検索で「ビルド番号」「自動ブロッカー」を探してください。</div>
+<h3>Visual Studio から入れる</h3>
+<ol>
+<li>上部のツールバーで <code>Debug</code> を <code>Release</code> に変える</li>
+<li>緑の ▶ の横にある ▼ から、接続したスマホ（型番の例：SC-53C、SCG15、SM-A536…）を選ぶ</li>
+<li>［デバッグ］→［デバッグなしで開始］（<code>Ctrl+F5</code>）を押す。スマホに入り、自動で起動する</li>
+</ol>
+<p>以後はケーブルなしで、アプリ一覧の「縁日ピンボール」から起動できます。終わったら USBデバッグをオフに、自動ブロッカーをオンに戻してください。</p>
+<h3>apk ファイルで入れる場合</h3>
+<p><code>Release</code> でビルドすると、次の場所に apk ができます。スマホへコピーして開き、表示に従ってインストールを許可します（自動ブロッカーがオンだと止められます）。</p>
+<p><code>EnnichiPinball\EnnichiPinball\bin\Release\net10.0-android\com.example.ennichipinball-Signed.apk</code></p>
+
+<h2>うまくいかないとき</h2>
+<table><tr><th>症状</th><th>対処</th></tr>
+<tr><td><code>XA5207</code>（android.jar が見つからない）</td><td>［ツール］→［Android］→［Android SDK マネージャー］で Android 16（API 36）の SDK Platform を入れる</td></tr>
+<tr><td><code>NETSDK1147</code>（ワークロードが必要）</td><td>手順1のワークロードが入っていない。Installer で確認する</td></tr>
+<tr><td><code>APT2265</code></td><td><code>C:\dev</code> のような、短く半角だけの場所に置き直す</td></tr>
+<tr><td>▼ の一覧にスマホが出ない</td><td>ケーブルを交換する、USBデバッグの許可をやり直す、Samsung 公式の「Samsung Android USB Driver for Windows」を入れる、の順に試す</td></tr>
+<tr><td>同じアプリが入っていて更新できない</td><td>スマホ側で「縁日ピンボール」をアンインストールしてからやり直す（最高得点は消える）</td></tr></table>
+
+<h2>遊び心地を変える</h2>
+<p><code>Assets\js\config.js</code> の数値を変えて保存し、ブラウザーを再読み込みすると、すぐ確認できます。スマホへ反映するには、もう一度 <code>Ctrl+F5</code> を押します。</p>
+<table><tr><th>変えたいこと</th><th>項目</th></tr>
+<tr><td>球の速さ（難しさ）</td><td><code>gravity</code>：小さくすると遅く、易しくなる</td></tr>
+<tr><td>1ゲームの球数</td><td><code>balls</code></td></tr>
+<tr><td>スロットの当たりやすさ</td><td><code>slotOdds</code>（役ごとの%）、<code>slotCeiling</code>（連続ハズレの上限）</td></tr>
+<tr><td>救済時間</td><td><code>ballSaveSec</code></td></tr></table>
+
+<h2>確認できていること・いないこと</h2>
+<table><tr><th>項目</th><th>状態</th></tr>
+<tr><td>ゲーム本体（操作、得点、スロットの全役、一時停止、得点の保存）</td><td>Chromium のスマホ相当・PC 相当の画面で動作を確認</td></tr>
+<tr><td>球の引っかかり、壁抜け</td><td>自動プレイ 300 ゲームで発生なし</td></tr>
+<tr><td>C# コード</td><td>公式 API 一覧に基づく型定義でコンパイルを確認</td></tr>
+<tr><td>apk の生成</td><td style="color:#b01010">未確認</td></tr>
+<tr><td>Galaxy A53 5G での速度・音・振動</td><td style="color:#b01010">未確認</td></tr></table>
+</body></html>
